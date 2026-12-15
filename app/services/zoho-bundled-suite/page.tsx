@@ -7,24 +7,19 @@ import { Hero } from "./_components/Hero";
 import { PageNav } from "./_components/PageNav";
 import { SupportingStatementSection, ManifestoSection } from "./_components/PhilosophySection";
 import { EcosystemSection } from "./_components/EcosystemSection";
-import { ErpSection } from "./_components/ErpSection";
 import { PlansSection } from "./_components/PlansSection";
-import { ArchitectureSection } from "./_components/ArchitectureSection";
-import { FinanceSection, TallyMigrationSection } from "./_components/FinanceSection";
-import { CrmSection, LeadSourceSection } from "./_components/CrmSection";
+import { HowWeBuildSection } from "./_components/HowWeBuildSection";
 import { IndustriesSection } from "./_components/IndustriesSection";
-import { IntegrationsSection, IntegrationArchitectureSection } from "./_components/IntegrationsSection";
+import { IntegrationsSection } from "./_components/IntegrationsSection";
 import { DataVisibilitySection } from "./_components/DataVisibilitySection";
-import { TeamSection } from "./_components/TeamSection";
-import { ExamplesSection } from "./_components/ExamplesSection";
 import { SolutionsSection } from "./_components/SolutionsSection";
-import { WhySection, DifferentiatorSection, PlatformCredibilitySection } from "./_components/WhySection";
+import { WhySection } from "./_components/WhySection";
 import { ZohoCTA } from "./_components/ZohoCTA";
 
 export const metadata: Metadata = buildMetadata({
   title: "Zoho Implementation & Consulting | VectorWave Technologies",
   description:
-    "VectorWave designs Zoho as one connected business system — CRM, Finance, Inventory, Operations, Automation and Management Reporting — architected around how your business actually works.",
+    "Zoho, built around the way you actually work. We connect your sales, finance, inventory, and operations into one clean system so your team stops fighting disconnected apps.",
   path: "/services/zoho-bundled-suite",
 });
 
@@ -40,23 +35,13 @@ export default function ZohoServicePage() {
         <SupportingStatementSection />
         <ManifestoSection />
         <EcosystemSection />
-        <ErpSection />
         <PlansSection />
-        <ArchitectureSection />
-        <FinanceSection />
-        <TallyMigrationSection />
-        <CrmSection />
-        <LeadSourceSection />
+        <HowWeBuildSection />
         <IndustriesSection />
         <IntegrationsSection />
-        <IntegrationArchitectureSection />
         <DataVisibilitySection />
-        <TeamSection />
-        <ExamplesSection />
         <SolutionsSection />
         <WhySection />
-        <DifferentiatorSection />
-        <PlatformCredibilitySection />
         <ZohoCTA />
       </main>
     </div>

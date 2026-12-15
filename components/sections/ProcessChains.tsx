@@ -9,21 +9,21 @@ import ProcessChainTabs from "./ProcessChainTabs";
  */
 export default function ProcessChains() {
   return (
-    <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <section className="surface-mist px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
       <div className="mx-auto max-w-5xl">
         <Reveal className="mb-12 max-w-3xl">
           <span className="section-eyebrow section-eyebrow--light">
             How we think
           </span>
           <h2 className="mt-5 type-h2 text-ink">
-            We don&apos;t start with software.
-            <br />
-            <span className="text-ink-muted">We start with how your business works.</span>
+            We start with your process,{" "}
+            <span className="text-gradient-brand">not the software</span>
           </h2>
-          <p className="type-lead mt-5 max-w-xl text-ink-muted">
-            Sales, finance, procurement, inventory, manufacturing and
-            operations are connected business processes, not isolated
-            software modules.
+          <p className="type-lead mt-5 max-w-2xl text-ink-muted">
+            Sales, procurement, inventory, manufacturing and finance are one chain. A quote
+            becomes an order, the order moves stock, the stock triggers an invoice and the
+            invoice lands in your books. We map that chain first, then choose and configure
+            the ERP software that fits it.
           </p>
         </Reveal>
 

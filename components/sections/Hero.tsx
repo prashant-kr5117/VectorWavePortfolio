@@ -15,7 +15,8 @@ export default function Hero() {
     // existed to clear a `fixed` header that didn't occupy document flow space; the
     // header is `sticky` everywhere now (see components/Header.tsx), which already
     // pushes this section down naturally.
-    <HoverGlow as="section" className="bg-ink-inverse px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-24 lg:pt-20">
+    <HoverGlow as="section" className="surface-ocean px-4 pb-16 pt-14 sm:px-6 sm:pt-16 lg:px-10 lg:pb-20 lg:pt-16">
+      <div className="aurora opacity-50" />
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
@@ -49,10 +50,11 @@ export default function Hero() {
             />
           </h1>
 
-          <p className="type-lead mt-6 max-w-lg text-on-inverse-muted">
-            We design and build business websites, e-commerce and web apps &mdash;
-            and implement Zoho and Odoo ERP, CRM automation and AI tooling for
-            growing businesses.
+          <p className="type-lead mt-6 max-w-xl text-on-inverse-muted">
+            VectorWave Technologies assists growing businesses in implementing the right
+            systems. We provide solutions ranging from Zoho and Odoo, ERP to CRM automation,
+            lead generation, web development, and AI-powered tools all designed to enhance
+            business operations and drive sustainable growth.
           </p>
 
           <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">

@@ -1,13 +1,11 @@
 import Reveal from "@/components/Reveal";
 import { Statement } from "./Statement";
-import { FlowRow } from "./FlowRow";
 
 const questions = [
-  "Which sales channels are converting?",
-  "Where are receivables increasing?",
-  "Which products are moving?",
-  "Where is inventory blocked?",
-  "What is actual profitability?",
+  "Which sales channels are actually converting",
+  "Where receivables are piling up",
+  "Which products are moving and where stock is blocked",
+  "What your true profitability looks like",
 ];
 
 export function DataVisibilitySection() {
@@ -20,35 +18,21 @@ export function DataVisibilitySection() {
       <div className="mx-auto max-w-7xl">
         <Statement
           onDark
-          heading="Implementation is not the finish line."
-          mutedLine="Management visibility is."
-          lede="A system can have perfect workflows and still fail management if the data can't answer the right questions. We focus on data structure, data accuracy, KPI definitions, financial reporting, operational reporting and management dashboards."
+          heading="Management visibility"
+          mutedLine="is the real finish line."
+          lede="A system with great workflows still fails if leadership can't get clear answers. We structure your data so your dashboards immediately tell you:"
         />
-        <FlowRow
-          className="mt-8"
-          steps={["Transactions", "Data", "Validation", "KPIs", "Dashboards", { label: "Decisions", emphasis: true }]}
-        />
-        <Reveal className="mt-2 max-w-xl">
+        <Reveal className="mt-8 max-w-xl">
           {questions.map((q) => (
-            <div key={q} className="border-t border-white/10 py-4 text-[15px] italic text-[#F2F1EA] last:border-b">
-              &ldquo;{q}&rdquo;
+            <div
+              key={q}
+              className="flex items-baseline gap-3 border-t border-white/10 py-4 text-[15px] text-[#F2F1EA] last:border-b"
+            >
+              <span className="text-[13px] font-extrabold text-[#20C4D9]">→</span>
+              {q}
             </div>
           ))}
         </Reveal>
-
-        <div className="mt-16">
-          <Statement
-            onDark
-            size="small"
-            heading="The system should answer"
-            mutedLine="management's questions."
-            lede="VectorWave's leadership combines Finance and Data Analysis thinking with technology implementation, keeping data accuracy and management visibility central to solution design."
-          />
-          <FlowRow
-            className="mt-6"
-            steps={["Business Questions", "Data Model", "Transactions", "Validation", "KPIs", { label: "Dashboards", emphasis: true }]}
-          />
-        </div>
       </div>
     </section>
   );

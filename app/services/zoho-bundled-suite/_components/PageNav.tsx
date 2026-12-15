@@ -1,15 +1,12 @@
 const links = [
+  { href: "#approach", label: "Our Approach" },
   { href: "#ecosystem", label: "Ecosystem" },
-  { href: "#erp", label: "Zoho ERP" },
-  { href: "#plans", label: "Plans" },
-  { href: "#architecture", label: "Architecture" },
-  { href: "#finance", label: "Finance" },
-  { href: "#crm", label: "CRM" },
+  { href: "#plans", label: "Choosing a Setup" },
+  { href: "#how-we-build", label: "How We Build" },
   { href: "#industries", label: "Industries" },
   { href: "#integrations", label: "Integrations" },
-  { href: "#data", label: "Dashboards" },
-  { href: "#team", label: "Team" },
-  { href: "#solutions", label: "Solutions" },
+  { href: "#data", label: "Reporting" },
+  { href: "#solutions", label: "Problems We Solve" },
   { href: "#why", label: "Why VectorWave" },
 ];
 

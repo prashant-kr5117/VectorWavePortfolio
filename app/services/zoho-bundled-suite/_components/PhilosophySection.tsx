@@ -5,25 +5,30 @@ import { FlowRow } from "./FlowRow";
 
 export function SupportingStatementSection() {
   return (
-    <section className="bg-[#F5F4EF] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <section id="approach" className="bg-[#F5F4EF] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <Statement
-          heading={`We don't start by asking`}
-          mutedLine={`"which Zoho app do you need?"`}
-          lede={`We start by asking how your business works. The application choice comes after — not before.`}
+          label="Our Approach"
+          heading={`We don't start by asking,`}
+          mutedLine={`"Which Zoho app do you need?"`}
+          lede="We start by learning how your business runs. Software choices come after we understand your workflow, not before."
         />
-        <FlowRow
-          className="mt-3"
-          onLight
-          steps={[
-            "Business Model",
-            "Process",
-            "Data",
-            "System",
-            "Automation",
-            { label: "Reporting", emphasis: false },
-          ]}
-        />
+        <Reveal className="mt-8">
+          <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0E8797]">
+            Our Design Sequence
+          </div>
+          <FlowRow
+            onLight
+            steps={[
+              "Business Model",
+              "Process",
+              "Data",
+              "System",
+              "Automation",
+              { label: "Reporting", emphasis: true },
+            ]}
+          />
+        </Reveal>
       </div>
     </section>
   );
@@ -31,46 +36,21 @@ export function SupportingStatementSection() {
 
 export function ManifestoSection() {
   return (
-    <section className="bg-[#F5F4EF] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <section className="bg-[#F5F4EF] px-4 pb-20 sm:px-6 lg:px-10 lg:pb-28">
       <div className="mx-auto max-w-7xl">
-        <Statement
-          heading={`We don't just have developers.`}
-          mutedLine="We have people who understand the business."
-          lede="Our Zoho practice is supported by expertise across Finance, Supply Chain, Operations, Business Process, Data & Analytics and Solution Architecture — alongside development. That combination is what lets us decide which applications should be used, which processes should be automated, and where custom development is actually justified."
-        />
-        <div className="mt-5 max-w-4xl">
-          <Reveal className="border-t border-[#E3E1D9] py-8">
-            <span className="text-[13px] font-extrabold tracking-[0.06em] text-[#0E8797]">
-              GREAT ZOHO IMPLEMENTATIONS
-            </span>
-            <h3 className={`${manrope.className} mt-2 text-xl font-extrabold text-[#191D23]`}>
-              Are not built by developers alone.
-            </h3>
-            <p className="mt-3.5 max-w-2xl text-[14.5px] leading-[1.7] text-[#3F454D]">
-              They are built by people who understand finance, operations,
-              supply chain, sales, data and technology. Technology teams
-              build the system. Business specialists make sure the system
-              reflects the business. It&apos;s a multidisciplinary
-              operating model, not a criticism of either discipline.
-            </p>
-          </Reveal>
-          <Reveal className="border-t border-[#E3E1D9] py-8 last:border-b">
-            <span className="text-[13px] font-extrabold tracking-[0.06em] text-[#0E8797]">
-              LEADERSHIP PHILOSOPHY
-            </span>
-            <h3 className={`${manrope.className} mt-2 text-xl font-extrabold text-[#191D23]`}>
-              The system is only as good as the data management can trust.
-            </h3>
-            <p className="mt-3.5 max-w-2xl text-[14.5px] leading-[1.7] text-[#3F454D]">
-              VectorWave&apos;s leadership has a background in finance and
-              data analysis, and it shapes how we design systems — with a
-              strong focus on financial accuracy, reporting accuracy, KPI
-              design, reconciliation and management visibility.
-              Implementation teams design with management reporting in
-              mind from the beginning, not as an afterthought.
-            </p>
-          </Reveal>
-        </div>
+        <Reveal className="max-w-4xl border-t border-[#E3E1D9] pt-12">
+          <h3
+            className={`${manrope.className} text-[26px] font-bold leading-tight tracking-[-0.03em] text-[#191D23] sm:text-[34px]`}
+          >
+            Business specialists, not just developers.
+          </h3>
+          <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-[#3F454D] sm:text-[16px]">
+            Great implementations take more than code. Our team brings together
+            backgrounds in finance, supply chain, operations, and data analytics
+            alongside Zoho development. Technology builds the system, while
+            business specialists make sure it fits your daily reality.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

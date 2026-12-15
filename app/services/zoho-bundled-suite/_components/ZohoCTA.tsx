@@ -14,15 +14,15 @@ export function ZohoCTA() {
     >
       <Reveal className="relative z-10 mx-auto max-w-2xl">
         <h2 className={`${manrope.className} text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[42px]`}>
-          Let&apos;s design your Zoho system around your business.
+          Let&apos;s design a Zoho system that fits your business.
         </h2>
         <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-[#9AA0A6]">
-          Tell us how your business operates today. We&apos;ll help
-          determine the right Zoho applications, processes, integrations
-          and reporting architecture for where you want to go.
+          Tell us how your team operates today. We will map out the right
+          apps, integrations, and reporting structure to take you where you
+          want to go.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-          <PrimaryConsultButton>Book a free Zoho audit</PrimaryConsultButton>
+          <PrimaryConsultButton>Book a Free Zoho Audit</PrimaryConsultButton>
           <OutlineDarkConsultButton>Talk to a Solution Architect</OutlineDarkConsultButton>
         </div>
       </Reveal>

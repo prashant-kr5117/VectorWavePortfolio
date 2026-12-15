@@ -7,10 +7,12 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, ArrowRight, Phone, Mail } from "lucide-react";
 import Logo from "@/src/White Theme logo.png";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import SiteSearch from "@/components/SiteSearch";
 import ServiceIcon from "@/components/ServiceIcon";
 import PlatformLogo from "@/components/PlatformLogo";
 import { platforms, getServicesByPlatform } from "@/lib/services";
 import { socialLinks } from "@/lib/social";
+import { iconTone } from "@/lib/iconTones";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -20,13 +22,6 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const itemDotStyles = [
-  "bg-rose-50 text-rose-600",
-  "bg-emerald-50 text-emerald-600",
-  "bg-blue-50 text-blue-600",
-  "bg-violet-50 text-violet-600",
-  "bg-amber-50 text-amber-600",
-];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -92,7 +87,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
+      <div className="flex items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
         <Link href="/" className="flex items-center gap-2">
           <Image
             src={Logo}
@@ -128,10 +123,10 @@ export default function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setServicesOpen(false)}
-                    className={`relative flex items-center gap-1 py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
+                    className={`relative flex items-center gap-1 py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:rounded-full after:bg-[image:var(--gradient-brand)] after:transition-all after:duration-300 ${
                       active
-                        ? "text-primary after:w-full"
-                        : "text-ink-soft hover:text-primary hover:after:w-full after:w-0"
+                        ? "text-ink after:w-full"
+                        : "text-ink-soft hover:text-ink hover:after:w-full after:w-0"
                     }`}
                   >
                     {link.label}
@@ -184,7 +179,7 @@ export default function Header() {
                                   className="group/item flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors duration-200 hover:bg-surface-alt"
                                 >
                                   <div
-                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover/item:scale-110 ${itemDotStyles[i % itemDotStyles.length]}`}
+                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover/item:scale-110 ${iconTone(i)}`}
                                   >
                                     <ServiceIcon icon={service.icon} size={13} />
                                   </div>
@@ -224,10 +219,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
+                className={`relative py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:rounded-full after:bg-[image:var(--gradient-brand)] after:transition-all after:duration-300 ${
                   active
-                    ? "text-primary after:w-full"
-                    : "text-ink-soft hover:text-primary hover:after:w-full after:w-0"
+                    ? "text-ink after:w-full"
+                    : "text-ink-soft hover:text-ink hover:after:w-full after:w-0"
                 }`}
               >
                 {link.label}
@@ -236,15 +231,18 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <span className="flex h-9 items-center justify-center rounded-lg border border-border bg-surface-alt px-3 text-ink">
             <LanguageSwitcher colorClassName="text-ink" />
           </span>
           <Link href="/contact" className="btn btn-primary btn--sm">
             Book a call
           </Link>
+          <SiteSearch />
         </div>
 
+        <div className="flex items-center gap-1 lg:hidden">
+        <SiteSearch />
         <button
           className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-ink transition-[background-color,transform] duration-200 hover:bg-surface-alt active:scale-90 lg:hidden"
           aria-label="Toggle menu"
@@ -253,6 +251,7 @@ export default function Header() {
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
+        </div>
       </div>
 
       <div

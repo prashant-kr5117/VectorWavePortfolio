@@ -54,12 +54,15 @@ export function Card({
 export function CardIcon({
   children,
   tone = "light",
+  className = "",
 }: {
   children: ReactNode;
   tone?: "light" | "inverse";
+  /** Extra classes, e.g. a colour tint from lib/iconTones. */
+  className?: string;
 }) {
   return (
-    <div className={`card-icon mb-5 ${tone === "inverse" ? "card-icon--inverse" : ""}`}>
+    <div className={`card-icon mb-5 ${tone === "inverse" ? "card-icon--inverse" : ""} ${className}`}>
       {children}
     </div>
   );

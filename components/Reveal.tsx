@@ -18,7 +18,7 @@ export default function Reveal({
   className?: string;
   delay?: number;
   /** Direction the content travels in from. */
-  from?: "up" | "left" | "right" | "none";
+  from?: "up" | "left" | "right" | "scale" | "blur" | "none";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -29,7 +29,9 @@ export default function Reveal({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // Also reveal content the reader has already scrolled past: a fast flick can
+        // carry an element through the viewport between two observer checks.
+        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
           setVisible(true);
           observer.disconnect();
         }
@@ -40,22 +42,45 @@ export default function Reveal({
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    // Safety net once scrolling settles: show anything at or above the viewport bottom
+    // that the observer missed.
+    let settle: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (node.getBoundingClientRect().top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+          window.removeEventListener("scroll", onScroll);
+        }
+      }, 160);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settle);
+    };
   }, []);
 
   const hidden = {
     up: "translate-y-6 opacity-0",
     left: "-translate-x-6 opacity-0",
     right: "translate-x-6 opacity-0",
+    scale: "scale-[0.96] opacity-0",
+    blur: "translate-y-3 opacity-0 blur-[6px]",
     none: "opacity-0",
   }[from];
 
   return (
     <div
       ref={ref}
+      data-reveal=""
       style={{ transitionDelay: `${delay}ms`, transitionTimingFunction: "var(--ease-out-soft)" }}
-      className={`transition-[opacity,transform] duration-700 ${
-        visible ? "translate-x-0 translate-y-0 opacity-100" : hidden
+      className={`transition-[opacity,transform,scale,translate,filter] duration-700 ${
+        visible ? "translate-x-0 translate-y-0 scale-100 opacity-100 blur-0" : hidden
       } ${className}`}
     >
       {children}

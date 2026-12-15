@@ -9,6 +9,7 @@ import { Card, CardIcon } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import PlatformArchitectureFlow from "@/components/services/PlatformArchitectureFlow";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import ServiceVisual, { hasServiceVisual } from "@/components/services/ServiceVisual";
 import {
   getServiceBySlug,
   getPlatform,
@@ -87,16 +88,26 @@ export default async function ServiceDetailPage(props: {
               <p className="type-lead mt-6 max-w-xl text-ink-muted">{service.intro}</p>
             </Reveal>
             <Reveal delay={120} from="right" className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_-30px_rgba(11,27,51,0.35)]">
-                <Image
-                  src={service.image}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 540px, 100vw"
-                  className="object-cover"
+              {hasServiceVisual(service.slug) ? (
+                // Animated, service-specific illustration (components/services/ServiceVisual.tsx)
+                // in place of a static photo; the photo stays as the fallback.
+                <ServiceVisual
+                  slug={service.slug}
+                  platformName={platform?.name}
+                  className="aspect-[4/3] rounded-3xl shadow-[0_30px_60px_-30px_rgba(7,29,54,0.45)]"
                 />
-              </div>
+              ) : (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_-30px_rgba(11,27,51,0.35)]">
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 540px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </Reveal>
           </div>
         </section>

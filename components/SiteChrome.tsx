@@ -6,6 +6,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ConsultationModalProvider } from "@/components/ConsultationModal";
 import ConditionalGoogleTranslate from "@/components/ConditionalGoogleTranslate";
+import ScrollMotion from "@/components/ScrollMotion";
+import CardTilt from "@/components/CardTilt";
+import BackToTop from "@/components/BackToTop";
 
 // The embedded Sanity Studio (app/studio) needs to own the full viewport — no
 // marketing header/footer, and no third-party scripts competing with its own
@@ -20,9 +23,15 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <>
       <ConsultationModalProvider>
+        {/* Site-wide motion layer: reading progress, staggered scroll reveals,
+            card tilt and back-to-top. All respect prefers-reduced-motion. */}
+        <div className="scroll-progress" aria-hidden="true" />
         <Header />
         {children}
         <Footer />
+        <ScrollMotion />
+        <CardTilt />
+        <BackToTop />
       </ConsultationModalProvider>
       <Script
         id="ga4-lib"

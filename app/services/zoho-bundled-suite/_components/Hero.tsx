@@ -3,12 +3,11 @@ import { manrope } from "./fonts";
 import { PrimaryConsultButton } from "./buttons";
 
 const chain: { label: string; desc: string; emphasis?: boolean }[] = [
-  { label: "BUSINESS", desc: "How your business actually operates", emphasis: true },
-  { label: "CRM", desc: "Customer & sales management" },
-  { label: "FINANCE", desc: "Books, receivables, reporting" },
-  { label: "INVENTORY", desc: "Stock, warehouse, fulfillment" },
-  { label: "OPERATIONS", desc: "Field service, projects, workflow" },
-  { label: "DATA", desc: "One structure across every app" },
+  { label: "CRM", desc: "Customer and sales management" },
+  { label: "FINANCE", desc: "Books, receivables, and clear reporting" },
+  { label: "INVENTORY", desc: "Stock, warehouse, and fulfillment" },
+  { label: "OPERATIONS", desc: "Field service, projects, and daily workflows" },
+  { label: "DATA", desc: "One clean structure across every app" },
   { label: "MANAGEMENT", desc: "Dashboards leadership actually uses", emphasis: true },
 ];
 
@@ -28,21 +27,20 @@ export function Hero() {
             Zoho Implementation · Consulting · Automation · Integration · Migration · Analytics
           </div>
           <h1
-            className={`${manrope.className} mt-4 text-[42px] font-extrabold leading-[0.94] tracking-[-0.045em] text-white sm:text-[64px] lg:text-[88px]`}
+            className={`${manrope.className} mt-4 text-[40px] font-extrabold leading-[0.98] tracking-[-0.045em] text-white sm:text-[56px] lg:text-[72px]`}
           >
-            Zoho, <span className="text-[#20C4D9]">designed</span>
+            Zoho, <span className="text-[#20C4D9]">built around</span>
             <br />
-            around your business.
+            the way you actually work.
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-[#9AA0A6] sm:text-lg">
-            From CRM and Finance to Inventory, Operations, Automation and
-            Management Reporting — we design Zoho as one connected business
-            system, not a set of disconnected apps.
+            We connect your sales, finance, inventory, and operations into one
+            clean system so your team stops fighting disconnected apps.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
-            <PrimaryConsultButton>Book a free Zoho audit</PrimaryConsultButton>
+            <PrimaryConsultButton>Book a Free Zoho Audit</PrimaryConsultButton>
             <a
-              href="#architecture"
+              href="#cta"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-4 text-[13.5px] font-bold tracking-wide text-[#F2F1EA] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#20C4D9] hover:bg-[#20C4D9]/[0.06]"
             >
               Talk to a Solution Architect
@@ -51,6 +49,9 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={120} className="mx-auto flex w-full max-w-[340px] flex-col">
+          <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#72D5DF]">
+            How your business connects
+          </div>
           {chain.map((node, i) => (
             <div key={node.label}>
               <div

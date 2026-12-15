@@ -12,6 +12,7 @@ import { Card, CardIcon } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getServiceBySlug, getPlatform } from "@/lib/services";
 import { industries } from "@/lib/industries";
+import { iconTone } from "@/lib/iconTones";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
@@ -169,7 +170,7 @@ export default function ServicesPage() {
                           <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                         </div>
                         <div className="mb-3 flex items-center justify-between">
-                          <CardIcon>
+                          <CardIcon className={iconTone(gi * 3 + i)}>
                             <ServiceIcon icon={service.icon} size={18} />
                           </CardIcon>
                           {platform && (

@@ -5,7 +5,8 @@ import PartnerLogos from "@/components/sections/PartnerLogos";
 import BusinessDiagnosis from "@/components/sections/BusinessDiagnosis";
 import ProcessChains from "@/components/sections/ProcessChains";
 import Services from "@/components/sections/Services";
-import TechnologyAndIndustry from "@/components/sections/TechnologyAndIndustry";
+import ConnectedTools from "@/components/sections/ConnectedTools";
+import IndustriesWeServe from "@/components/sections/IndustriesWeServe";
 import WhyVectorWave from "@/components/sections/WhyVectorWave";
 import CaseStudy from "@/components/sections/CaseStudy";
 import LatestPosts from "@/components/sections/LatestPosts";
@@ -39,8 +40,9 @@ export default function Home() {
         <PartnerLogos reverse />
         <ProcessChains />
         <Services />
-        <TechnologyAndIndustry />
+        <ConnectedTools />
         <WhyVectorWave />
+        <IndustriesWeServe />
         <CaseStudy
           videoSrc="/maxwell-testimonial.mp4"
           poster="/maxwell-poster.jpg"
@@ -50,7 +52,11 @@ export default function Home() {
         />
         <BusinessDiagnosis />
         <LatestPosts />
-        <CTA />
+        <CTA
+          heading="Find out where your processes are losing time"
+          text="Book a free audit. We’ll look at how sales, finance and supply chain run today, show you where things break, and recommend the setup that fixes it."
+          areas={[]}
+        />
       </main>
     </>
   );

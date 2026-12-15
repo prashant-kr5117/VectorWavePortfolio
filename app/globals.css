@@ -3,48 +3,63 @@
 :root {
   color-scheme: light;
 
-  /* page-flow text */
-  --color-ink: #0b1b33;
-  --color-ink-soft: #33405c;
-  --color-ink-muted: #55607a;
-  --color-ink-faint: #646f89;
-  --color-ink-faint-2: #93a0bd;
-  --color-link-deep: #0c447c;
+  /* ---- Brand palette, sampled from the VectorWave logo ----------------------------
+     The logo's V runs from a deep sapphire stroke (#285888) into an aqua wave
+     (#38c8c8 / #48d8d8); the wordmark is teal (#289898). Everything below derives
+     from those three, adjusted only where text contrast (WCAG AA) needs it. */
+  --brand-sapphire: #1d5185; /* logo #285888, deepened for 8:1 text contrast on white */
+  --brand-sapphire-deep: #123862;
+  --brand-teal: #0f8086; /* logo wordmark #289898, deepened so white text passes AA */
+  --brand-aqua: #36c9c6; /* logo wave highlight */
+  --brand-aqua-soft: #8fe6e2;
+  /* The logo's own sweep, used for primary buttons, highlights and accent rules. */
+  --gradient-brand: linear-gradient(120deg, #1d5185 0%, #0f8086 62%, #1f9c9c 100%);
+  --gradient-brand-bright: linear-gradient(100deg, #8fe6e2 0%, #36c9c6 45%, #6fa8e6 100%);
 
-  /* page-flow surfaces/borders */
+  /* page-flow text — deep navy with a hint of the sapphire, not neutral slate */
+  --color-ink: #0b2038;
+  --color-ink-soft: #2f4560;
+  --color-ink-muted: #526479;
+  --color-ink-faint: #5f7186;
+  --color-ink-faint-2: #93a6b8;
+  --color-link-deep: #123862;
+
+  /* page-flow surfaces/borders — a faint aqua "mist" instead of grey slate */
   --color-surface: #ffffff;
-  --color-surface-alt: #f8fafc;
-  --color-surface-chip: #eff4fe;
-  --color-border: #e4e8f0;
-  --color-border-soft: #c7ceda;
+  --color-surface-alt: #f2f8f9;
+  --color-surface-chip: #e2f3f3;
+  --color-border: #d9e5ea;
+  --color-border-soft: #bfd1d8;
 
-  /* fixed — permanently-dark panels (Footer, CTA, Innovation, icon badges, Process circles) */
-  --color-ink-inverse: #0b1b33;
-  --color-ink-inverse-alt: #23324f;
+  /* fixed — permanently-dark panels (Footer, CTA, Hero, icon badges). Deep ocean
+     sapphire; dark sections also layer .surface-ocean glows on top of this. */
+  --color-ink-inverse: #071d36;
+  --color-ink-inverse-alt: #15375a;
   --color-on-inverse: #ffffff;
-  --color-on-inverse-muted: #93a0bd;
-  --color-on-inverse-faint: #7c86a3; /* WCAG AA fix: was #6b7690 (3.79:1 on --color-ink-inverse), now 4.76:1 */
-  --color-on-inverse-border: #33405c;
+  --color-on-inverse-muted: #a3b8cb;
+  --color-on-inverse-faint: #8299b0;
+  --color-on-inverse-border: #21405f;
 
-  /* brand accent */
-  --color-accent: #30b6cd;
-  --color-accent-hover: #2aa0b4;
+  /* brand accent — the logo aqua. Used on dark panels and as decoration. */
+  --color-accent: #36c9c6;
+  --color-accent-hover: #2bb3b0;
 
-  /* primary blue */
-  --color-primary: #1d4ed8;
+  /* primary — logo sapphire. Links, icons, eyebrows on light surfaces. */
+  --color-primary: #1d5185;
+  /* deep teal — secondary brand colour for icons/badges that need AA on white */
+  --color-teal: #0f8086;
 
-  /* semantic status — previously missing; form/system messaging used raw red utilities */
+  /* semantic status */
   --color-success: #15803d;
   --color-success-surface: #f0fdf4;
   --color-error: #b91c1c;
   --color-error-surface: #fef2f2;
 
-  /* restrained, cool-toned elevation — deliberately lighter/tighter than Tailwind's
-     default shadow-lg, which reads as generic-SaaS. Tinted with the ink color instead
-     of pure black so it stays consistent with the rest of the palette. */
-  --shadow-card: 0 1px 2px rgba(11, 27, 51, 0.04), 0 1px 1px rgba(11, 27, 51, 0.03);
-  --shadow-card-hover: 0 1px 2px rgba(11, 27, 51, 0.04), 0 16px 32px -16px rgba(11, 27, 51, 0.18);
-  --shadow-control-focus: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  /* elevation, tinted with the brand ink rather than black */
+  --shadow-card: 0 1px 2px rgba(7, 29, 54, 0.05), 0 1px 1px rgba(7, 29, 54, 0.03);
+  --shadow-card-hover: 0 2px 4px rgba(7, 29, 54, 0.04), 0 22px 40px -18px rgba(15, 96, 120, 0.28);
+  --shadow-control-focus: 0 0 0 4px rgba(54, 201, 198, 0.22);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -68,6 +83,7 @@
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
   --color-primary: var(--color-primary);
+  --color-teal: var(--color-teal);
   --color-success: var(--color-success);
   --color-success-surface: var(--color-success-surface);
   --color-error: var(--color-error);
@@ -197,15 +213,118 @@ body {
   }
 
   /* ---- Section heading pattern (eyebrow + heading + description) ---- */
+  /* Eyebrow: a short brand-gradient rule + spaced label (replaces the old pill chip). */
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase;
-    letter-spacing: 0.08em;
+    @apply inline-flex items-center gap-3 text-xs font-bold uppercase;
+    letter-spacing: 0.16em;
+  }
+  .section-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+    flex-shrink: 0;
   }
   .section-eyebrow--light {
-    @apply bg-surface-chip text-primary;
+    @apply text-teal;
   }
   .section-eyebrow--inverse {
-    @apply border border-on-inverse-border bg-white/5 text-accent;
+    @apply text-accent;
+  }
+  .section-eyebrow--inverse::before {
+    background: var(--gradient-brand-bright);
+  }
+  /* Centre the rule symmetrically when the eyebrow sits in centred text. */
+  .text-center .section-eyebrow::after {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+    flex-shrink: 0;
+  }
+  .text-center .section-eyebrow--inverse::after {
+    background: var(--gradient-brand-bright);
+  }
+
+  /* ---- Brand text + surfaces ---- */
+  .text-gradient-brand {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-bright {
+    background: var(--gradient-brand-bright);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Deep-ocean dark panel: sapphire base with aqua and sapphire glows, echoing the
+     logo's V. Replaces the previous flat navy on every dark section. */
+  .surface-ocean {
+    background-color: var(--color-ink-inverse);
+    background-image:
+      radial-gradient(60rem 32rem at 88% -12%, rgba(54, 201, 198, 0.16), transparent 62%),
+      radial-gradient(48rem 30rem at -8% 108%, rgba(29, 81, 133, 0.6), transparent 60%),
+      linear-gradient(165deg, #0a2648 0%, #071d36 52%, #06222e 100%);
+  }
+  /* Soft mist for light sections — replaces flat grey. */
+  .surface-mist {
+    background-color: var(--color-surface-alt);
+    background-image:
+      radial-gradient(50rem 24rem at 100% 0%, rgba(54, 201, 198, 0.08), transparent 65%),
+      radial-gradient(40rem 22rem at 0% 100%, rgba(29, 81, 133, 0.06), transparent 65%);
+  }
+  /* Slowly drifting aurora glows. Purely decorative; drop inside a relative,
+     overflow-hidden parent. Paused for reduced-motion users by the global rule. */
+  .aurora {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.35;
+    will-change: transform;
+  }
+  .aurora::before {
+    top: -22rem;
+    right: -12rem;
+    background: radial-gradient(circle, #36c9c6 0%, transparent 65%);
+    animation: aurora-drift 22s ease-in-out infinite alternate;
+  }
+  .aurora::after {
+    bottom: -26rem;
+    left: -14rem;
+    background: radial-gradient(circle, #2a6fb8 0%, transparent 65%);
+    animation: aurora-drift 28s ease-in-out infinite alternate-reverse;
+  }
+  /* Large outlined numerals in the logo gradient (WhyVectorWave). */
+  .why-numeral {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.12;
+  }
+  /* Brand-gradient call-to-action panel. */
+  .cta-panel {
+    background-color: var(--brand-sapphire-deep);
+    background-image:
+      radial-gradient(40rem 26rem at 100% 0%, rgba(143, 230, 226, 0.28), transparent 60%),
+      linear-gradient(125deg, #123862 0%, #1d5185 38%, #0f8086 78%, #1f9c9c 100%);
+    box-shadow: 0 40px 80px -40px rgba(15, 96, 120, 0.6);
+  }
+  /* Thin brand-gradient hairline divider. */
+  .hairline-brand {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(54, 201, 198, 0.55), rgba(29, 81, 133, 0.55), transparent);
   }
   .section-description {
     @apply mt-4 text-base leading-relaxed sm:text-lg;
@@ -214,8 +333,26 @@ body {
   /* ---- Card system ---- */
   .card,
   .card-interactive {
-    @apply rounded-2xl border border-border bg-surface;
+    @apply relative rounded-2xl border border-border bg-surface;
     box-shadow: var(--shadow-card);
+  }
+  /* Brand-gradient edge that draws in across the top of a card on hover. */
+  .card-interactive::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    top: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-soft);
+    z-index: 1;
+  }
+  .card-interactive:hover::before {
+    transform: scaleX(1);
   }
   .card-interactive {
     transition:
@@ -224,18 +361,23 @@ body {
       border-color 0.35s var(--ease-out-soft);
   }
   .card-interactive:hover {
-    @apply -translate-y-1 border-primary/25;
+    @apply -translate-y-1.5 border-accent/40;
     box-shadow: var(--shadow-card-hover);
   }
   .card-icon {
-    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-chip text-primary;
-    transition: transform 0.35s var(--ease-out-soft);
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-chip text-teal;
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      background-color 0.35s ease,
+      color 0.35s ease;
   }
   .card-icon--inverse {
     @apply bg-ink-inverse text-on-inverse;
   }
   .group:hover .card-icon {
-    @apply scale-110;
+    @apply scale-110 -rotate-3;
+    background: var(--gradient-brand);
+    color: #fff;
   }
 
   /* Smooth image zoom on hover: put on the element that clips the image. */
@@ -275,12 +417,21 @@ body {
   .btn--sm {
     @apply min-h-10 px-5 py-2 text-sm;
   }
+  /* Sapphire -> teal, the logo's sweep. White text passes AA across the gradient. */
   .btn-primary {
-    @apply relative overflow-hidden bg-accent text-on-inverse hover:-translate-y-0.5 hover:bg-accent-hover;
-    box-shadow: 0 1px 2px rgba(11, 27, 51, 0.08), 0 4px 14px -6px rgba(48, 182, 205, 0.55);
+    @apply relative overflow-hidden text-on-inverse hover:-translate-y-0.5;
+    background-image: var(--gradient-brand);
+    background-size: 160% 100%;
+    background-position: 0% 0%;
+    box-shadow: 0 1px 2px rgba(7, 29, 54, 0.1), 0 6px 18px -8px rgba(15, 128, 134, 0.6);
+    transition:
+      transform 0.25s var(--ease-out-soft),
+      background-position 0.5s var(--ease-out-soft),
+      box-shadow 0.25s var(--ease-out-soft);
   }
   .btn-primary:hover {
-    box-shadow: 0 2px 4px rgba(11, 27, 51, 0.08), 0 12px 24px -10px rgba(48, 182, 205, 0.7);
+    background-position: 100% 0%;
+    box-shadow: 0 2px 4px rgba(7, 29, 54, 0.1), 0 14px 28px -12px rgba(15, 128, 134, 0.75);
   }
   .btn-primary::after {
     content: "";
@@ -295,14 +446,22 @@ body {
   .btn-primary:hover::after {
     animation: shine-sweep 0.65s ease forwards;
   }
+  /* White button for use on brand-gradient panels. */
+  .btn-light {
+    @apply bg-white text-teal hover:-translate-y-0.5;
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  }
+  .btn-light:hover {
+    box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+  }
   .btn-secondary {
-    @apply border border-border bg-surface text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-surface-alt;
+    @apply border border-border bg-surface text-ink hover:-translate-y-0.5 hover:border-teal/40 hover:text-teal;
   }
   .btn-secondary-inverse {
     @apply border border-on-inverse-border bg-white/[0.03] text-on-inverse hover:-translate-y-0.5 hover:border-on-inverse/60 hover:bg-white/[0.07];
   }
   .btn-text {
-    @apply gap-1.5 font-semibold text-primary;
+    @apply gap-1.5 font-semibold text-teal;
     text-underline-offset: 4px;
   }
   .btn-text:hover {
@@ -330,6 +489,62 @@ body {
   }
   .form-error {
     @apply text-sm font-semibold text-error;
+  }
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-6rem, 4rem, 0) scale(1.15);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+/* Reading-progress bar driven by the scroll timeline: no JavaScript. Browsers
+   without scroll-driven animation support simply don't show it. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 70;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--gradient-brand-bright);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -512,4 +727,275 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .scroll-progress,
+  .aurora {
+    display: none;
+  }
+}
+
+/* ---- Service visuals ---------------------------------------------------------------
+   Illustrated product scenes (components/services/ServiceVisual.tsx). Everything
+   inside .sv-canvas is sized in `em`, and the canvas font-size is tied to the
+   container width (1em = 1/30 of the width), so a scene scales perfectly from a
+   280px card thumbnail to a 560px hero without a single breakpoint. */
+.sv {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.sv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 8% 10.66%;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 30%, transparent 85%);
+  z-index: -1;
+}
+.sv-canvas {
+  position: absolute;
+  inset: 0;
+  font-size: calc(100cqw / 30);
+  color: var(--color-ink);
+}
+.sv-tag {
+  position: absolute;
+  left: 1.6em;
+  top: 1.3em;
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-aqua-soft);
+}
+.sv-win {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 0.8em;
+  background: #fff;
+  box-shadow: 0 1.6em 3.2em -1.2em rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.sv-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  height: 1.7em;
+  padding: 0 0.75em;
+  border-bottom: 1px solid var(--color-border);
+  background: #f7fafb;
+}
+.sv-bar i {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 9999px;
+  background: #cfdbe1;
+}
+.sv-bar span {
+  margin-left: 0.4em;
+  font-size: 0.55em;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+.sv-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.8em;
+  border-radius: 0.65em;
+  background: #fff;
+  font-size: 0.6em;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1.2em 2.4em -0.8em rgba(0, 0, 0, 0.6);
+  animation: float-y 6s ease-in-out infinite;
+}
+.sv-chip svg {
+  width: 1.35em;
+  height: 1.35em;
+  flex-shrink: 0;
+}
+.sv-ico {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+.sv-line {
+  height: 0.34em;
+  border-radius: 0.2em;
+  background: #e2ebef;
+}
+.sv-t {
+  font-size: 0.58em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sv-ts {
+  font-size: 0.48em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink-muted);
+}
+.sv-grow {
+  transform-origin: bottom;
+  animation: sv-grow 1.1s var(--ease-out-soft) both;
+}
+.sv-grow-x {
+  transform-origin: left;
+  animation: sv-grow-x 1.1s var(--ease-out-soft) both;
+}
+.sv-pulse {
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+@keyframes sv-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sv-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Site search dialog entrance */
+@keyframes search-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.search-panel { animation: search-in 0.28s var(--ease-out-soft) both; }
+.search-backdrop { animation: fade-in 0.2s ease both; }
+.sv-rise {
+  animation: sv-rise 0.7s var(--ease-out-soft) both;
+}
+.sv-pop {
+  animation: sv-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes sv-rise {
+  from { opacity: 0; transform: translateY(0.8em) scale(0.96); }
+}
+@keyframes sv-pop {
+  from { transform: scale(0); }
+}
+/* The search field sits inside its own framed panel, which already shows focus. */
+.search-panel input:focus-visible {
+  outline: none;
+}
+
+/* Hide horizontal scrollbars on carousels (still scrollable by touch, wheel, keys) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Site-wide scroll entrance (components/ScrollMotion.tsx). Uses the individual
+   translate/scale properties with `backwards` fill so nothing lingers after the
+   entrance and hover transforms keep working. */
+[data-sr]:not([data-sr-in]) {
+  opacity: 0;
+}
+[data-sr][data-sr-in] {
+  animation: sr-up 0.85s var(--ease-out-soft) backwards;
+  animation-delay: var(--sr-delay, 0ms);
+}
+[data-sr="zoom"][data-sr-in] {
+  animation-name: sr-zoom;
+  animation-duration: 1.1s;
+}
+@keyframes sr-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes sr-zoom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sr]:not([data-sr-in]) {
+    opacity: 1;
+  }
+}
+
+/* Less-manual-work flow: a pulse travelling down the synced line, and a soft pop
+   when the stat values change. */
+.flow-dot {
+  animation: flow-travel 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1.4s infinite;
+  opacity: 0;
+}
+@keyframes flow-travel {
+  0% { top: 1.5rem; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: calc(100% - 1.5rem); opacity: 0; }
+}
+.flow-num {
+  animation: flow-num 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes flow-num {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+}
+
+/* Disconnected tools gently drifting (centred via translate, drift via `transform`). */
+.tool-drift {
+  translate: -50% -50%;
+  animation: tool-drift 6s ease-in-out infinite;
+}
+@keyframes tool-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3px, -4px) rotate(-1deg); }
+  66% { transform: translate(-3px, 3px) rotate(1deg); }
+}
+
+/* Cursor light on tilting cards (components/CardTilt.tsx). `translate` (hover lift)
+   and `transform` (tilt) are separate properties, so the two combine cleanly. */
+.card-interactive,
+[data-tilt] {
+  transform-style: preserve-3d;
+}
+.card-interactive::after,
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--tx, 50%) var(--ty, 50%), rgba(54, 201, 198, 0.12), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+[data-tilting]::after {
+  opacity: 1;
+}
+[data-tilt] {
+  transition:
+    transform 0.35s var(--ease-out-soft),
+    translate 0.5s var(--ease-out-soft),
+    box-shadow 0.5s var(--ease-out-soft),
+    border-color 0.5s ease,
+    background-color 0.5s ease;
+}
+
+/* Gradient heading words drift slowly through the brand colours. */
+@keyframes text-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.text-gradient-brand,
+.text-gradient-bright {
+  background-size: 200% 100%;
+  animation: text-sheen 7s ease-in-out infinite;
 }
