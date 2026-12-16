@@ -9,7 +9,7 @@ import HoverGlow from "@/components/HoverGlow";
 import ArticleJsonLd from "@/components/ArticleJsonLd";
 import PortableTextRenderer from "@/components/PortableTextRenderer";
 import { Card } from "@/components/ui/Card";
-import { getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { cleanSlug, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { client } from "@/lib/sanity/client";
 import { postSlugsQuery } from "@/lib/sanity/queries";
 import { buildMetadata } from "@/lib/seo";
@@ -17,7 +17,7 @@ import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 
 export async function generateStaticParams() {
   const slugs = await client.fetch<string[]>(postSlugsQuery);
-  return slugs.map((slug) => ({ slug }));
+  return slugs.map((slug) => ({ slug: cleanSlug(slug) }));
 }
 
 export async function generateMetadata(props: {

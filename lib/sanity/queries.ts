@@ -24,7 +24,7 @@ export const postsQuery = groq`
 `;
 
 export const postBySlugQuery = groq`
-  *[${publishedPostFilter} && slug.current == $slug][0] {
+  *[${publishedPostFilter} && slug.current in $slugs][0] {
     ${postFields}
   }
 `;

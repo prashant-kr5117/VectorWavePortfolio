@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      // Old links built from Sanity slugs that wrongly included "/blog/"
+      {
+        source: "/blog/blog/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
     ];
   },
 };

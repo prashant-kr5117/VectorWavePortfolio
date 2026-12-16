@@ -19,9 +19,15 @@ export const postType = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
-      description: "Used in the post URL, e.g. /blog/your-slug",
+      description:
+        "Only the last part of the URL, e.g. your-post-title. Do not type /blog/ or any slashes; the site adds /blog/ itself. Click Generate to fill it from the title.",
       options: { source: "title", maxLength: 96 },
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.required().custom((value) =>
+          value?.current?.includes("/")
+            ? "Remove the slashes. Type only the last part, e.g. your-post-title (not /blog/your-post-title)."
+            : true
+        ),
     }),
     defineField({
       name: "excerpt",

@@ -43,6 +43,12 @@ export type BlogPost = {
   icon: PostIcon;
 };
 
+// Editors sometimes type the URL path into the Sanity slug field ("/blog/my-post").
+// Strip leading slashes and a "blog/" prefix so links and routes stay /blog/my-post.
+export function cleanSlug(raw: string): string {
+  return raw.trim().replace(/^\/+/, "").replace(/^blog\/+/i, "").replace(/\/+$/, "");
+}
+
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -63,7 +69,7 @@ function estimateReadTime(body: PortableTextBlock[]): string {
 
 function toBlogPost(post: SanityPost): BlogPost {
   return {
-    slug: post.slug,
+    slug: cleanSlug(post.slug),
     title: post.title,
     excerpt: post.excerpt,
     body: post.body,
@@ -96,7 +102,7 @@ export async function getSortedPosts(): Promise<BlogPost[]> {
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
   const post = await client.fetch<SanityPost | null>(
     postBySlugQuery,
-    { slug },
+    { slugs: [slug, `/${slug}`, `blog/${slug}`, `/blog/${slug}`] },
     POST_CACHE
   );
   return post ? toBlogPost(post) : undefined;
