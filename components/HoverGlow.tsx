@@ -7,6 +7,7 @@ export default function HoverGlow({
   children,
   className = "",
   clip = true,
+  backdrop,
 }: {
   as?: "div" | "section" | "footer";
   children: ReactNode;
@@ -17,6 +18,9 @@ export default function HoverGlow({
    * inside needs `position: sticky` to work — `overflow` other than `visible` on any
    * ancestor breaks sticky, a well-documented CSS gotcha. */
   clip?: boolean;
+  /** Optional decorative layers (absolutely positioned) that must cover the whole
+   * element, padding included. Rendered outside the padded content wrapper. */
+  backdrop?: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
   const Component = as;
@@ -35,6 +39,7 @@ export default function HoverGlow({
       onMouseMove={handleMove}
       className={`group relative ${clip ? "overflow-hidden" : ""} ${className}`}
     >
+      {backdrop}
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
