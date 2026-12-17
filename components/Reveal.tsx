@@ -78,8 +78,8 @@ export default function Reveal({
     <div
       ref={ref}
       data-reveal=""
-      style={{ transitionDelay: `${delay}ms`, transitionTimingFunction: "var(--ease-out-soft)" }}
-      className={`transition-[opacity,transform,scale,translate,filter] duration-700 ${
+      style={{ transitionDelay: `${delay}ms`, transitionTimingFunction: "var(--ease-spring)" }}
+      className={`transition-[opacity,transform,scale,translate,filter] duration-[900ms] ${
         visible ? "translate-x-0 translate-y-0 scale-100 opacity-100 blur-0" : hidden
       } ${className}`}
     >

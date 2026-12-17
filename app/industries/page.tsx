@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID, breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import CTA from "@/components/sections/CTA";
 import Reveal from "@/components/Reveal";
+import heroImg from "@/src/images/hero-industries.jpg";
 import { Card, CardIcon } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { industries } from "@/lib/industries";
@@ -42,18 +43,21 @@ export default function IndustriesPage() {
     <>
       <JsonLd data={industriesJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
-          <Reveal>
-            <span className="section-eyebrow section-eyebrow--light">Industries</span>
-            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-ink">
+        <section className="surface-ocean relative overflow-hidden px-4 py-24 text-center sm:px-6 sm:py-28">
+          <Image src={heroImg} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/70 to-ink-inverse/40" />
+          <div className="aurora opacity-50" />
+          <div className="hero-rise relative">
+            <span className="section-eyebrow section-eyebrow--inverse">Industries</span>
+            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-on-inverse">
               Business systems built around how your industry actually runs.
             </h1>
-            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-on-inverse-muted">
               Different sectors move through different processes end to end.
               We implement Zoho, Odoo and Microsoft 365 around the specific
               model each one runs on, not a one-size-fits-all setup.
             </p>
-          </Reveal>
+          </div>
         </section>
 
         <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">

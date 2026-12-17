@@ -68,7 +68,7 @@ export default async function ServiceDetailPage(props: {
       <main className="flex-1">
         {/* 1. Hero — solution overview */}
         <section className="relative overflow-hidden bg-surface-alt px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <Reveal>
               <Link
                 href="/services"

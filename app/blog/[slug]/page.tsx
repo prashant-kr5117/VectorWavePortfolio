@@ -13,7 +13,7 @@ import { cleanSlug, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { client } from "@/lib/sanity/client";
 import { postSlugsQuery } from "@/lib/sanity/queries";
 import { buildMetadata } from "@/lib/seo";
-import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
   const slugs = await client.fetch<string[]>(postSlugsQuery);
@@ -49,56 +49,53 @@ export default async function BlogPostPage(props: {
     <>
       <ArticleJsonLd post={post} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-16 sm:px-6 sm:py-20">
-          <Reveal className="mx-auto max-w-3xl text-center">
+        {/* Article: featured image first, then the title, then the body (sequenced entrance). */}
+        <section className="surface-mist px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pb-24 lg:pt-10">
+          <div className="mx-auto max-w-6xl">
             <Link
               href="/blog"
               className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-primary"
             >
               <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-0.5" /> Back to blog
             </Link>
-            <div>
-              <span className="section-eyebrow section-eyebrow--light">{post.category}</span>
-              <h1 className="type-h1 mx-auto mt-6 text-ink">
-                {post.title}
-              </h1>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-muted">
-                <span className="flex items-center gap-1.5">
-                  <User size={14} /> {post.author}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar size={14} /> {post.date}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Clock size={14} /> {post.readTime}
-                </span>
-              </div>
-            </div>
-          </Reveal>
-        </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:py-20">
-          <Reveal className="mx-auto flex max-w-[44rem] flex-col gap-6">
-            {post.image ? (
-              <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-2xl">
-                <Image
-                  src={post.image}
-                  alt={post.imageAlt ?? post.title}
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 768px) 704px, 100vw"
-                  priority
-                />
+            {/* Featured image floats left on desktop; the title and article sit beside it
+                and the text wraps underneath once the image ends, so there is no empty column. */}
+            <article className="flow-root">
+              <div className="post-image-in mb-8 lg:float-left lg:mb-8 lg:mr-12 lg:w-[44%]" data-tilt>
+                {post.image ? (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(7,29,54,0.55)]">
+                    <Image
+                      src={post.image}
+                      alt={post.imageAlt ?? post.title}
+                      fill
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 500px, 100vw"
+                      priority
+                    />
+                  </div>
+                ) : (
+                  <HoverGlow className="flex aspect-[4/3] w-full items-center justify-center rounded-3xl bg-ink-inverse text-on-inverse">
+                    <BlogIcon icon={post.icon} size={56} />
+                  </HoverGlow>
+                )}
               </div>
-            ) : (
-              <HoverGlow className="mb-4 flex h-48 items-center justify-center rounded-2xl bg-ink-inverse text-on-inverse">
-                <BlogIcon icon={post.icon} size={48} />
-              </HoverGlow>
-            )}
-            <div className="flex flex-col gap-5">
-              <PortableTextRenderer value={post.body} />
-            </div>
-          </Reveal>
+
+              <div className="hero-rise" style={{ ["--rise-delay" as string]: "450ms" }}>
+                <span className="inline-block rounded-full bg-surface-chip px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-primary">
+                  {post.category}
+                </span>
+                <h1 className="type-h1 mt-5 text-ink">{post.title}</h1>
+                {post.excerpt && (
+                  <p className="type-lead mt-5 text-ink-muted">{post.excerpt}</p>
+                )}
+                <div className="hairline-brand mt-8 overflow-hidden" />
+              </div>
+              <div className="hero-rise mt-8 space-y-5" style={{ ["--rise-delay" as string]: "700ms" }}>
+                <PortableTextRenderer value={post.body} />
+              </div>
+            </article>
+          </div>
         </section>
 
         {related.length > 0 && (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import bannerImg from "@/src/images/hero-blog.jpg";
 import CTA from "@/components/sections/CTA";
-import Reveal from "@/components/Reveal";
 import BlogGrid from "@/components/BlogGrid";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID, breadcrumbSchema, buildMetadata } from "@/lib/seo";
@@ -41,26 +42,36 @@ export default async function BlogPage() {
     <>
       <JsonLd data={blogJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
-          <Reveal className="mx-auto max-w-3xl">
-            <span className="section-eyebrow section-eyebrow--light">
-              Blog
+        <section className="surface-ocean relative overflow-hidden px-4 pb-28 pt-16 text-center sm:px-6 sm:pt-20">
+          <Image
+            src={bannerImg}
+            alt=""
+            fill
+            priority
+            placeholder="blur"
+            className="object-cover opacity-[0.18] mix-blend-luminosity"
+            sizes="100vw"
+          />
+          <div className="aurora opacity-60" />
+          <div className="hero-rise relative mx-auto max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+              <span className="h-1.5 w-1.5 animate-dot-pulse rounded-full bg-accent" />
+              VectorWave Blog
             </span>
-            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-ink">
-              Insights on ERP, CRM, AI and business automation
+            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-white">
+              Insights on ERP, CRM, AI and{" "}
+              <span className="text-gradient-bright">business automation</span>
             </h1>
-            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-on-inverse-muted">
               Practical notes from our team on getting more out of Zoho, Odoo,
               CRM automation, and the tools that run your business.
             </p>
-          </Reveal>
+          </div>
         </section>
 
-        <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-6xl">
-            <Reveal>
-              <BlogGrid posts={posts} />
-            </Reveal>
+        <section className="relative px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
+          <div className="relative mx-auto -mt-16 max-w-6xl">
+            <BlogGrid posts={posts} />
           </div>
         </section>
 

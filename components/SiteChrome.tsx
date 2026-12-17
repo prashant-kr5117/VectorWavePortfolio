@@ -8,6 +8,7 @@ import { ConsultationModalProvider } from "@/components/ConsultationModal";
 import ConditionalGoogleTranslate from "@/components/ConditionalGoogleTranslate";
 import ScrollMotion from "@/components/ScrollMotion";
 import CardTilt from "@/components/CardTilt";
+import MagneticButtons from "@/components/MagneticButtons";
 import BackToTop from "@/components/BackToTop";
 
 // The embedded Sanity Studio (app/studio) needs to own the full viewport — no
@@ -31,6 +32,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <Footer />
         <ScrollMotion />
         <CardTilt />
+        <MagneticButtons />
         <BackToTop />
       </ConsultationModalProvider>
       <Script

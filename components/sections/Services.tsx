@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -5,6 +6,18 @@ import ServiceIcon from "@/components/ServiceIcon";
 import PlatformLogo from "@/components/PlatformLogo";
 import { platforms, getServicesByPlatform, type PlatformSlug } from "@/lib/services";
 import { iconTone } from "@/lib/iconTones";
+import PlatformCardsMotion from "./PlatformCardsMotion";
+import zohoImg from "@/src/images/home-zoho-team.jpg";
+import odooImg from "@/src/images/home-odoo-warehouse.jpg";
+import msImg from "@/src/images/home-ms-dashboard.jpg";
+import customImg from "@/src/images/home-custom-code.jpg";
+
+const platformImage: Record<PlatformSlug, { src: StaticImageData; alt: string }> = {
+  zoho: { src: zohoImg, alt: "Team working together on a connected Zoho setup" },
+  odoo: { src: odooImg, alt: "Warehouse operations run on Odoo" },
+  "microsoft-365": { src: msImg, alt: "Business analytics dashboard" },
+  "custom-development": { src: customImg, alt: "Code for a custom application" },
+};
 
 /**
  * "What we do" — grouped by the real 4-platform structure, sourced from lib/services.ts
@@ -42,48 +55,58 @@ export default function Services() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {platforms.map((platform, pi) => {
+        <PlatformCardsMotion
+          cards={platforms.map((platform, pi) => {
             const copy = platformCopy[platform.slug];
+            const img = platformImage[platform.slug];
             return (
-              <Reveal
-                key={platform.slug}
-                delay={pi * 80}
-                className="card card-interactive flex h-full flex-col p-6"
-              >
-                <div className="flex items-center gap-3">
-                  <PlatformLogo platform={platform} size={40} iconSize={18} />
+              <div key={platform.slug} className="flex h-full flex-col">
+                <div className="img-zoom relative aspect-[16/9] shrink-0 overflow-hidden">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    placeholder="blur"
+                    className="object-cover"
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse/80 via-ink-inverse/10 to-transparent" />
+                  <div className="absolute bottom-3 left-4 rounded-xl bg-white/95 p-1 shadow-lg">
+                    <PlatformLogo platform={platform} size={36} iconSize={16} />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
                   <h3 className="type-card text-ink">{copy.title}</h3>
-                </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">{copy.desc}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{copy.desc}</p>
 
-                <div className="mt-5 flex flex-1 flex-col gap-0.5 border-t border-border pt-4">
-                  {getServicesByPlatform(platform.slug).map((service, si) => (
-                    <Link
-                      key={service.slug}
-                      href={`/services/${service.slug}`}
-                      className="group/item -mx-1.5 flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors duration-200 hover:bg-surface-alt"
-                    >
-                      <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover/item:scale-110 group-hover/item:-rotate-6 ${iconTone(pi * 2 + si)}`}
+                  <div className="mt-5 flex flex-1 flex-col gap-0.5 border-t border-border pt-4">
+                    {getServicesByPlatform(platform.slug).map((service, si) => (
+                      <Link
+                        key={service.slug}
+                        href={`/services/${service.slug}`}
+                        className="group/item -mx-1.5 flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors duration-200 hover:bg-surface-alt"
                       >
-                        <ServiceIcon icon={service.icon} size={12} />
-                      </span>
-                      <span className="text-sm font-semibold leading-snug text-ink-soft group-hover/item:text-ink">
-                        {service.title}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover/item:scale-110 group-hover/item:-rotate-6 ${iconTone(pi * 2 + si)}`}
+                        >
+                          <ServiceIcon icon={service.icon} size={12} />
+                        </span>
+                        <span className="text-sm font-semibold leading-snug text-ink-soft group-hover/item:text-ink">
+                          {service.title}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
 
-                <Link href="/services" className="btn-text mt-5 inline-flex items-center text-sm">
-                  Explore {platform.name} services
-                  <ArrowRight size={12} className="shrink-0" />
-                </Link>
-              </Reveal>
+                  <Link href="/services" className="btn-text mt-5 inline-flex items-center text-sm">
+                    Explore {platform.name} services
+                    <ArrowRight size={12} className="shrink-0" />
+                  </Link>
+                </div>
+              </div>
             );
           })}
-        </div>
+        />
       </div>
     </section>
   );

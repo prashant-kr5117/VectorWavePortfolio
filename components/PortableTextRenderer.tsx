@@ -46,13 +46,13 @@ const components: PortableTextComponents = {
   ),
   block: {
     h2: ({ children }) => (
-      <h2 className="type-h3 mt-6 text-ink">{children}</h2>
+      <h2 className="type-h3 mt-6 flow-root text-ink">{children}</h2>
     ),
     h3: ({ children }) => (
-      <h3 className="type-card mt-4 text-ink">{children}</h3>
+      <h3 className="type-card mt-4 flow-root text-ink">{children}</h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-2 border-l-4 border-accent bg-surface-alt py-4 pl-6 pr-4 text-lg italic leading-relaxed text-ink-soft">
+      <blockquote className="my-2 flow-root border-l-4 border-accent bg-surface-alt py-4 pl-6 pr-4 text-lg italic leading-relaxed text-ink-soft">
         {children}
       </blockquote>
     ),

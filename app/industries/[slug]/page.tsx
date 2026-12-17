@@ -65,8 +65,8 @@ export default async function IndustryDetailPage(props: {
       <main className="flex-1">
         {/* 1. Hero */}
         {industry.heroImage ? (
-          <section className="bg-ink-inverse px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-            <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+          <section className="relative overflow-hidden bg-ink-inverse px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+            <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
               <Reveal>
                 <Link
                   href="/industries"
@@ -101,8 +101,8 @@ export default async function IndustryDetailPage(props: {
             </div>
           </section>
         ) : (
-          <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
-            <Reveal className="mx-auto max-w-2xl">
+          <section className="relative overflow-hidden bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
+            <Reveal className="relative mx-auto max-w-2xl">
               <Link
                 href="/industries"
                 className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-primary"

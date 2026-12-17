@@ -9,7 +9,7 @@ import { useEffect } from "react";
  * users get the normal hover styles.
  */
 const SELECTOR = ".card-interactive, [data-tilt]";
-const MAX = 5; // degrees
+const MAX = 8; // degrees
 
 export default function CardTilt() {
   useEffect(() => {

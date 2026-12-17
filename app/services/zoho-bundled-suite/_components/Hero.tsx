@@ -2,13 +2,13 @@ import Reveal from "@/components/Reveal";
 import { manrope } from "./fonts";
 import { PrimaryConsultButton } from "./buttons";
 
-const chain: { label: string; desc: string; emphasis?: boolean }[] = [
-  { label: "CRM", desc: "Customer and sales management" },
-  { label: "FINANCE", desc: "Books, receivables, and clear reporting" },
-  { label: "INVENTORY", desc: "Stock, warehouse, and fulfillment" },
-  { label: "OPERATIONS", desc: "Field service, projects, and daily workflows" },
-  { label: "DATA", desc: "One clean structure across every app" },
-  { label: "MANAGEMENT", desc: "Dashboards leadership actually uses", emphasis: true },
+const chain: { label: string; desc: string; color: string; emphasis?: boolean }[] = [
+  { label: "CRM", desc: "Customer and sales management", color: "#F43F5E" },
+  { label: "FINANCE", desc: "Books, receivables, and clear reporting", color: "#F59E0B" },
+  { label: "INVENTORY", desc: "Stock, warehouse, and fulfillment", color: "#22C55E" },
+  { label: "OPERATIONS", desc: "Field service, projects, and daily workflows", color: "#3B82F6" },
+  { label: "DATA", desc: "One clean structure across every app", color: "#A855F7" },
+  { label: "MANAGEMENT", desc: "Dashboards leadership actually uses", color: "#20C4D9", emphasis: true },
 ];
 
 export function Hero() {
@@ -17,7 +17,7 @@ export function Hero() {
       className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
       style={{
         background:
-          "radial-gradient(circle at 75% 20%, rgba(32,196,217,0.10) 0%, rgba(16,42,67,0.35) 28%, rgba(11,14,18,1) 65%), #0B0E12",
+          "radial-gradient(40% 50% at 82% 30%, rgba(32,196,217,0.22) 0%, transparent 70%), radial-gradient(35% 45% at 12% 85%, rgba(168,85,247,0.18) 0%, transparent 70%), radial-gradient(30% 40% at 55% 10%, rgba(244,63,94,0.12) 0%, transparent 70%), linear-gradient(135deg, #0B1526 0%, #0E2440 55%, #0B1A2E 100%)",
       }}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
@@ -52,25 +52,38 @@ export function Hero() {
           <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#72D5DF]">
             How your business connects
           </div>
-          {chain.map((node, i) => (
-            <div key={node.label}>
-              <div
-                className={`border-l-2 py-2.5 pl-5 ${
-                  node.emphasis ? "border-[#20C4D9]" : "border-white/[0.14]"
-                }`}
+          <ol className="relative">
+            {/* gradient spine with a travelling pulse */}
+            <span
+              aria-hidden
+              className="absolute bottom-6 left-[15px] top-6 w-0.5 rounded-full"
+              style={{ background: "linear-gradient(180deg,#F43F5E,#F59E0B,#22C55E,#3B82F6,#A855F7,#20C4D9)" }}
+            />
+            <span aria-hidden className="zbs-pulse absolute left-[11px] top-6 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_4px_rgba(255,255,255,0.6)]" />
+            {chain.map((node, i) => (
+              <li
+                key={node.label}
+                className="zbs-node group relative flex items-center gap-4 rounded-xl py-2 pl-0 pr-3 transition-colors duration-300 hover:bg-white/[0.05]"
+                style={{ "--node": node.color } as React.CSSProperties}
               >
-                <b
-                  className={`${manrope.className} block text-[13px] font-extrabold tracking-[0.06em] ${
-                    node.emphasis ? "text-[15px] text-[#72D5DF]" : "text-[#F2F1EA]"
-                  }`}
+                <span
+                  className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 bg-[#0B0E12] transition-transform duration-300 group-hover:scale-110"
+                  style={{ borderColor: node.color, boxShadow: `0 0 14px ${node.color}66` }}
                 >
-                  {node.label}
-                </b>
-                <span className="mt-0.5 block text-[11.5px] text-[#9AA0A6]">{node.desc}</span>
-              </div>
-              {i < chain.length - 1 && <div className="h-3 w-0.5 bg-white/10" />}
-            </div>
-          ))}
+                  <span className="zbs-dot h-2.5 w-2.5 rounded-full" style={{ background: node.color, animationDelay: `${i * 0.5}s` }} />
+                </span>
+                <span>
+                  <b
+                    className={`${manrope.className} block font-extrabold tracking-[0.06em] ${node.emphasis ? "text-[15px]" : "text-[13px]"}`}
+                    style={{ color: node.emphasis ? node.color : "#F2F1EA" }}
+                  >
+                    {node.label}
+                  </b>
+                  <span className="mt-0.5 block text-[12px] text-[#B4BCC6]">{node.desc}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
     </header>

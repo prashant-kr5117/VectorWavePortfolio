@@ -95,7 +95,7 @@ export default function ServicesPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/85 to-ink-inverse/70" />
-          <Reveal className="relative mx-auto max-w-4xl">
+          <div className="hero-rise relative mx-auto max-w-4xl">
             <span className="section-eyebrow section-eyebrow--inverse">Services</span>
             <h1 className="type-h1 mx-auto mt-6 max-w-4xl text-on-inverse">
               VectorWave helps organizations select, implement, customize, integrate and
@@ -105,7 +105,7 @@ export default function ServicesPage() {
               Zoho, Odoo, Microsoft 365 and custom development — chosen on business
               requirements, not on which platform we&apos;d rather sell.
             </p>
-          </Reveal>
+          </div>
         </section>
 
         {/* Full platform implementation — the flagship, whole-business commitment level */}

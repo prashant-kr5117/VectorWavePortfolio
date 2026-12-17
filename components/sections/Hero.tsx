@@ -38,23 +38,23 @@ export default function Hero() {
       }
     >
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-8">
-        <Reveal className="@container">
+        <div className="hero-rise @container">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
             <span className="h-1.5 w-1.5 shrink-0 animate-dot-pulse rounded-full bg-accent" />
             Web · ERP · CRM · AI Solutions
           </span>
 
-          {/* Fixed 4-line heading. The Typewriter lays out the full text up front
+          {/* Fixed 3-line heading: "Powering Intelligent" / "Business Flow," / "without the overhead.". The Typewriter lays out the full text up front
               (untyped letters are invisible), so lines and height never change while typing. */}
-          <h1 className="type-display mt-5 text-on-inverse text-[clamp(1.75rem,min(10cqi,7svh),3.75rem)] lg:[@media(max-height:900px)]:mt-3 lg:[@media(max-height:900px)]:text-[clamp(1.75rem,min(10cqi,6.4svh),3.75rem)]">
+          <h1 className="type-display mt-5 text-on-inverse text-[clamp(1.6rem,min(9.4cqi,7svh),3.75rem)] lg:[@media(max-height:900px)]:mt-3 lg:[@media(max-height:900px)]:text-[clamp(1.6rem,min(9.4cqi,6.4svh),3.75rem)]">
             <Typewriter
               segments={[
-                { text: "Powering\nIntelligent " },
+                { text: "Powering Intelligent\n" },
                 {
-                  text: "Business\nFlow,",
+                  text: "Business Flow,",
                   className: "bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent",
                 },
-                { text: " without\nthe overhead." },
+                { text: "\nwithout the overhead." },
               ]}
               speed={85}
               startDelay={300}
@@ -101,7 +101,7 @@ export default function Hero() {
               <div className="mt-1 text-sm text-on-inverse-muted">Industries served</div>
             </div>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal delay={150} from="right">
           <EcosystemOrbit />

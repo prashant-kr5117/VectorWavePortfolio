@@ -1,4 +1,8 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import financeImg from "@/src/images/why-transaction.jpg";
+import teamImg from "@/src/images/why-departments.jpg";
+import platformImg from "@/src/images/why-platforms.jpg";
 
 // Copy from the client-supplied home page content ("Why VectorWave").
 const items = [
@@ -7,6 +11,8 @@ const items = [
     title: "We understand the transaction.",
     text: "We follow every step from lead to order, inventory, invoice, payment and the general ledger, and we configure the system around that flow.",
     chain: ["Lead", "Order", "Inventory", "Invoice", "Payment", "GL"],
+    img: financeImg,
+    alt: "Invoices, payments and the books",
   },
   {
     n: "02",
@@ -14,6 +20,8 @@ const items = [
     text: "Sales, procurement, warehouse and finance each affect the others, and your system should reflect that.",
     chain: ["Sales", "Procurement", "Warehouse", "Finance"],
     sep: "↔",
+    img: teamImg,
+    alt: "Departments working through a shared process",
   },
   {
     n: "03",
@@ -21,6 +29,8 @@ const items = [
     text: "Zoho, Odoo, Dynamics 365 or custom technology: we use whichever fits, and we’re honest when it’s a mix.",
     chain: ["Zoho", "Odoo", "Dynamics 365", "Custom"],
     sep: "|",
+    img: platformImg,
+    alt: "Team choosing the right platform",
   },
 ];
 
@@ -41,16 +51,28 @@ export default function WhyVectorWave() {
             <Reveal
               key={item.n}
               delay={i * 90}
-              className="card card-interactive group relative flex h-full flex-col overflow-hidden p-7"
+              className="card card-interactive group relative flex h-full flex-col overflow-hidden !p-0"
             >
+              <div className="img-zoom relative aspect-[16/8] shrink-0">
+                <Image
+                  src={item.img}
+                  alt={item.alt}
+                  fill
+                  placeholder="blur"
+                  className="object-cover"
+                  sizes="(min-width: 768px) 400px, 100vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse/70 via-ink-inverse/10 to-transparent" />
+                <div className="absolute bottom-3 left-5 font-[family-name:var(--font-display)] text-4xl font-bold text-white/90">
+                  {item.n}
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-7">
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[image:var(--gradient-brand)] transition-transform duration-500 group-hover:scale-x-100"
               />
-              <div className="font-[family-name:var(--font-display)] text-4xl font-bold text-surface-chip transition-colors duration-500 group-hover:text-accent/40">
-                {item.n}
-              </div>
-              <h3 className="type-card mt-3 text-ink">{item.title}</h3>
+              <h3 className="type-card text-ink">{item.title}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-muted">{item.text}</p>
               <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-border pt-5">
                 {item.chain.map((step, si) => (
@@ -61,6 +83,7 @@ export default function WhyVectorWave() {
                     </span>
                   </span>
                 ))}
+              </div>
               </div>
             </Reveal>
           ))}

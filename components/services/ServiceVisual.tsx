@@ -862,6 +862,15 @@ export function hasServiceVisual(slug: string) {
   return slug in scenes;
 }
 
+/** Colourful per-platform backdrop (see .sv-theme-* in globals.css). */
+function themeFor(platformName?: string): string {
+  const p = (platformName ?? "").toLowerCase();
+  if (p.includes("zoho")) return "sv-theme-zoho";
+  if (p.includes("odoo")) return "sv-theme-odoo";
+  if (p.includes("microsoft") || p.includes("dynamics")) return "sv-theme-ms";
+  return "sv-theme-custom";
+}
+
 export default function ServiceVisual({
   slug,
   platformName,
@@ -877,7 +886,7 @@ export default function ServiceVisual({
     <div
       role="img"
       aria-label={`Illustration: ${labels[slug] ?? "service overview"}`}
-      className={`sv surface-ocean ${className}`}
+      className={`sv ${themeFor(platformName)} ${className}`}
     >
       <div className="sv-canvas" aria-hidden="true">
         {platformName && <div className="sv-tag">{platformName}</div>}

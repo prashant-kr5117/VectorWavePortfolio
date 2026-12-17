@@ -170,7 +170,7 @@ export default function AboutPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/80 to-ink-inverse/50" />
-          <Reveal className="relative mx-auto max-w-4xl">
+          <div className="hero-rise relative mx-auto max-w-4xl">
             <span className="section-eyebrow section-eyebrow--inverse">About Us</span>
             <h1 className="type-h1 mx-auto mt-6 min-h-[114px] max-w-3xl text-on-inverse sm:min-h-[124px] lg:min-h-[118px]">
               <Typewriter text="ERP Systems Built Around How Your Business Actually Works" speed={70} />
@@ -179,7 +179,7 @@ export default function AboutPage() {
               We implement and customize Zoho, Odoo, and Microsoft Dynamics 365 to
               connect your sales, finance, HR, and daily operations under one roof.
             </p>
-          </Reveal>
+          </div>
         </section>
 
         <PartnerLogos />

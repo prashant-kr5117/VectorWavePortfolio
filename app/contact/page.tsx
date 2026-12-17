@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import heroImg from "@/src/images/hero-contact.jpg";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { Card, CardIcon } from "@/components/ui/Card";
@@ -67,17 +69,20 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
-          <Reveal className="mx-auto max-w-3xl">
-            <span className="section-eyebrow section-eyebrow--light">Contact us</span>
-            <h1 className="type-h1 mx-auto mt-6 max-w-2xl text-ink">
+        <section className="surface-ocean relative overflow-hidden px-4 py-24 text-center sm:px-6 sm:py-28">
+          <Image src={heroImg} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/70 to-ink-inverse/40" />
+          <div className="aurora opacity-50" />
+          <div className="hero-rise relative mx-auto max-w-3xl">
+            <span className="section-eyebrow section-eyebrow--inverse">Contact us</span>
+            <h1 className="type-h1 mx-auto mt-6 max-w-2xl text-on-inverse">
               Powering intelligent business flow
             </h1>
-            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-on-inverse-muted">
               Connect with our experts to get customized, high-impact digital
               solutions tailored to help your business scale efficiently.
             </p>
-          </Reveal>
+          </div>
         </section>
 
         <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
