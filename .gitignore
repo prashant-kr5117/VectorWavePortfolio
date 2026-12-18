@@ -13,12 +13,16 @@
 # testing
 /coverage
 
-# Playwright (ai-optimization/screenshots and ai-optimization/reports ARE tracked —
-# these are only Playwright's own transient run artifacts, not our evaluation output)
+# Playwright run artifacts
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Test screenshots and audit reports (~270 MB) stay local only: in the repository
+# they made Hostinger's clone time out. The website never reads them.
+/ai-optimization/screenshots/
+/ai-optimization/reports/
 
 # next.js
 /.next/
